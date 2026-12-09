@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masuk &amp; Daftar - Herbarium Bogoriense</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="brand">
+<a href="index.html"><img src="images/Main_Logo_of_National_Research_and_Innovation_Agency_of_Indonesia.svg" alt="Logo BRIN"></a>
+<div class="brand-teks">
+<h1>Herbarium Bogoriense - BRIN</h1>
+<p>Pusat Riset Konservasi Tumbuhan dan Kebun Raya</p>
+</div>
+</div>
+<nav>
+<a href="index.html">Beranda</a>
+<a href="katalog.html">Katalog Koleksi</a>
+<a href="index.html#kontak">Lokasi &amp; Layanan</a>
+<a class="nav-masuk" href="akun.html">Masuk</a>
+<a class="nav-daftar" href="akun.html#daftar">Daftar</a>
+</nav>
+<form class="cari-header" action="katalog.html" method="GET">
+<input type="text" name="keyword" placeholder="Cari koleksi (mis. adas)...">
+<button type="submit">Cari</button>
+</form>
+</header>
+
+<main>
+<section>
+<p class="breadcrumb"><a href="index.html">Beranda</a> &rsaquo; Masuk &amp; Daftar</p>
+<h2 id="judulAkun">Masuk ke Akun</h2>
+<div class="tab-akun">
+<button type="button" class="btn" id="tabMasuk">Masuk</button>
+<button type="button" class="btn btn-alt" id="tabDaftar">Daftar</button>
+</div>
+
+<form class="formulir form-akun" id="formMasuk" action="#" method="POST" onsubmit="alert('Prototipe: data login valid.'); return false;">
+<fieldset>
+<legend><strong>Data Akun</strong></legend>
+<div class="field">
+<label for="emailMasuk">Email <span class="tanda-wajib">*</span></label>
+<input type="email" id="emailMasuk" name="email" required placeholder="nama@instansi.ac.id">
+</div>
+<div class="field">
+<label for="sandiMasuk">Kata Sandi <span class="tanda-wajib">*</span></label>
+<input type="password" id="sandiMasuk" name="sandi" required minlength="8" placeholder="Minimal 8 karakter">
+</div>
+</fieldset>
+<button type="submit">Masuk</button>
+</form>
+
+<form class="formulir form-akun" id="formDaftar" action="#" method="POST" hidden onsubmit="alert('Prototipe: data pendaftaran valid.'); return false;">
+<fieldset>
+<legend><strong>Data Pendaftaran</strong></legend>
+<div class="field">
+<label for="namaDaftar">Nama Lengkap <span class="tanda-wajib">*</span></label>
+<input type="text" id="namaDaftar" name="nama" required pattern="[A-Za-z .,'\-]{3,60}" placeholder="Contoh: Zaskiyah Nurfauziah" title="3-60 karakter, hanya huruf">
+</div>
+<div class="field">
+<label for="emailDaftar">Email <span class="tanda-wajib">*</span></label>
+<input type="email" id="emailDaftar" name="email" required placeholder="nama@instansi.ac.id">
+</div>
+<div class="field">
+<label for="sandiDaftar">Kata Sandi <span class="tanda-wajib">*</span></label>
+<input type="password" id="sandiDaftar" name="sandi" required minlength="8" placeholder="Minimal 8 karakter">
+</div>
+<div class="field">
+<label for="sandiDaftar2">Ulangi Kata Sandi <span class="tanda-wajib">*</span></label>
+<input type="password" id="sandiDaftar2" name="sandi2" required minlength="8" placeholder="Ketik ulang kata sandi">
+</div>
+</fieldset>
+<button type="submit">Daftar</button>
+</form>
+</section>
+</main>
+
+<footer><p>&copy; 2026 Herbarium Bogoriense - Zaskiyah Nurfauziah</p></footer>
+
+<script>
+var fm = document.getElementById("formMasuk"), fd = document.getElementById("formDaftar");
+var tm = document.getElementById("tabMasuk"), td = document.getElementById("tabDaftar");
+var jd = document.getElementById("judulAkun");
+
+function tampil(daftar) {
+ fm.hidden = daftar;
+ fd.hidden = !daftar;
+ tm.className = daftar ? "btn btn-alt" : "btn";
+ td.className = daftar ? "btn" : "btn btn-alt";
+ jd.textContent = daftar ? "Buat Akun Baru" : "Masuk ke Akun";
+}
+tm.onclick = function () { tampil(false); };
+td.onclick = function () { tampil(true); };
+window.addEventListener("hashchange", function () { tampil(location.hash === "#daftar"); });
+tampil(location.hash === "#daftar");
+
+var s1 = document.getElementById("sandiDaftar"), s2 = document.getElementById("sandiDaftar2");
+function samaSandi() { s2.setCustomValidity(s1.value === s2.value ? "" : "Kata sandi tidak sama."); }
+s1.addEventListener("input", samaSandi);
+s2.addEventListener("input", samaSandi);
+</script>
+</body>
+</html>
